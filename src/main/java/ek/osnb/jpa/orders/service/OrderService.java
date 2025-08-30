@@ -3,6 +3,7 @@ package ek.osnb.jpa.orders.service;
 
 import ek.osnb.jpa.orders.dto.OrderDTO;
 import ek.osnb.jpa.orders.dto.OrderLineDTO;
+import ek.osnb.jpa.orders.dto.OrderUpdateDTO;
 import ek.osnb.jpa.orders.model.OrderStatus;
 
 import java.util.List;
@@ -15,4 +16,5 @@ public interface OrderService {
     void deleteOrder(Long id);
     OrderDTO.OrderDto addOrderLine(Long orderId, OrderLineDTO.OrderLineDto orderLineDto);
     OrderDTO.OrderDto removeOrderLine(Long orderId, Long orderLineId);
+    OrderDTO.OrderDto updateOrderStatus(Long id, OrderUpdateDTO.OrderUpdateDto orderUpdateDto);
 }

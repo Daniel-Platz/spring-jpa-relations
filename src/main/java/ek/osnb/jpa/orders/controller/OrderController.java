@@ -2,12 +2,14 @@ package ek.osnb.jpa.orders.controller;
 
 import ek.osnb.jpa.orders.dto.OrderDTO;
 import ek.osnb.jpa.orders.dto.OrderLineDTO;
+import ek.osnb.jpa.orders.dto.OrderUpdateDTO;
 import ek.osnb.jpa.orders.model.OrderStatus;
 import ek.osnb.jpa.orders.service.OrderService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -77,6 +79,15 @@ public class OrderController {
     public ResponseEntity<OrderDTO.OrderDto> removeOrderLine(@PathVariable Long id, @PathVariable Long orderLineId) {
         try {
             return ResponseEntity.ok(orderService.removeOrderLine(id, orderLineId));
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<OrderDTO.OrderDto> updateOrderStatus(@PathVariable Long id, @RequestBody OrderUpdateDTO.OrderUpdateDto orderUpdateDto) {
+        try {
+            return ResponseEntity.ok(orderService.updateOrderStatus(id, orderUpdateDto));
         } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         }
